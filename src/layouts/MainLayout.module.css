@@ -1,0 +1,65 @@
+.header {
+  background: var(--color-primary);
+}
+
+.bar {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+}
+
+.brand {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  color: var(--color-on-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* 44 px de alto: cómodo para tocar con el dedo. */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--color-on-primary);
+  text-decoration: none;
+}
+
+.link:hover {
+  background: var(--color-primary-dark);
+}
+
+.active,
+.active:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.header a:focus-visible {
+  outline-color: var(--color-on-primary);
+}
+
+.main {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+}

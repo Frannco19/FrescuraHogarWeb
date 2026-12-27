@@ -1,0 +1,68 @@
+# Frescura Hogar Web
+
+Frontend de Frescura Hogar, hecho con React, Vite y React Router. Usa la API de
+[FrescuraHogarApp](https://github.com/Frannco19/FrescuraHogarApp).
+
+## Requisitos
+
+- Node 22.22 o superior (`node -v`).
+- El backend en `http://localhost:5261`, levantado con el perfil `http` desde la carpeta
+  `FrescuraHogar` de su repositorio:
+
+  ```
+  dotnet run --project Web --launch-profile http
+  ```
+
+## Probar en la PC
+
+1. Copiá `.env.example` con el nombre `.env.local`.
+2. Instalá y ejecutá:
+
+   ```
+   npm install
+   npm run dev
+   ```
+
+3. Abrí `http://localhost:5173`.
+
+## Probar en el celular
+
+1. Conectá la PC y el celular a la misma Wi-Fi.
+2. Ejecutá:
+
+   ```
+   npm run dev -- --host --mode celular
+   ```
+
+3. Abrí en el celular la dirección `Network` que muestra Vite, por ejemplo
+   `http://192.168.0.10:5173`.
+4. Para comprobar la conexión con el backend, abrí esa misma dirección con `/api/product`
+   al final. Un error 401 (No autorizado) indica que funciona.
+
+Si no abre, permití Node.js en el firewall de Windows para redes privadas.
+
+El modo `celular` deja `VITE_API_BASE_URL` vacía: el celular le pide todo a Vite, y Vite lo
+reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la IP de la PC.
+
+## Comandos
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Levanta la app en desarrollo |
+| `npm run lint` | Busca errores comunes en el código |
+| `npm run build` | Genera la versión de producción en `dist` |
+| `npm run preview` | Muestra la versión generada |
+
+## Estructura
+
+```
+src/
+├── components/   componentes compartidos
+├── config/       variables de entorno
+├── layouts/      menú y marco de las páginas
+├── pages/        una carpeta por módulo
+├── router/       rutas de la app
+└── styles/       colores, espacios y estilos globales
+```
+
+Los archivos con JSX usan la extensión `.jsx`. El proyecto no usa TypeScript.
