@@ -4,6 +4,8 @@ export const EXCHANGE_RATE_PATH = '/api/exchange-rate'
 
 export const getPricesPath = (productId) => `/api/price/product/${encodeURIComponent(productId)}`
 
+export const getPriceHistoryPath = (productId) => `${getPricesPath(productId)}/history`
+
 const getSupplierCostPath = (productId, supplierId) => `${getPricesPath(productId)}/supplier/${supplierId}`
 
 // Todas devuelven los precios del producto ya actualizados.
