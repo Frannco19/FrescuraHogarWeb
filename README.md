@@ -47,6 +47,13 @@ Si no abre, permití Node.js en el firewall de Windows para redes privadas.
 El modo `celular` deja `VITE_API_BASE_URL` vacía: el celular le pide todo a Vite, y Vite lo
 reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la IP de la PC.
 
+## Stock
+
+- **Stock** muestra los productos que llegaron a su mínimo. Desde ahí se registran las entradas.
+- El botón «Stock» de cada producto permite registrar entradas, salidas y ajustes, y ver sus
+  movimientos. Lo pueden usar administradores y empleados.
+- En un ajuste se ingresa lo que se contó en el estante, no la diferencia, y el motivo.
+
 ## Sesión
 
 - Se ingresa con un usuario del backend. El primer administrador sale de la configuración

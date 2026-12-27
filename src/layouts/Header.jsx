@@ -8,6 +8,7 @@ import styles from './Header.module.css'
 const links = [
   { to: '/', label: 'Inicio' },
   { to: '/productos', label: 'Productos' },
+  { to: '/stock', label: 'Stock' },
   { to: '/categorias', label: 'Categorías' },
   { to: '/proveedores', label: 'Proveedores' },
   { to: '/importar', label: 'Importar', role: ROLES.admin },

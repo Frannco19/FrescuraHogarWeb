@@ -10,6 +10,8 @@ import NotFoundPage from '../pages/NotFound/NotFoundPage.jsx'
 import PriceHistoryPage from '../pages/Products/PriceHistoryPage.jsx'
 import ProductDetailPage from '../pages/Products/ProductDetailPage.jsx'
 import ProductsPage from '../pages/Products/ProductsPage.jsx'
+import LowStockPage from '../pages/Stock/LowStockPage.jsx'
+import ProductStockPage from '../pages/Stock/ProductStockPage.jsx'
 import SuppliersPage from '../pages/Suppliers/SuppliersPage.jsx'
 import GuestRoute from './GuestRoute.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
@@ -33,6 +35,8 @@ export const router = createBrowserRouter([
               { path: '/productos', element: <ProductsPage /> },
               { path: '/productos/:id', element: <ProductDetailPage /> },
               { path: '/productos/:id/historial', element: <PriceHistoryPage /> },
+              { path: '/productos/:id/stock', element: <ProductStockPage /> },
+              { path: '/stock', element: <LowStockPage /> },
               { path: '/categorias', element: <CategoriesPage /> },
               { path: '/proveedores', element: <SuppliersPage /> },
               {

@@ -7,7 +7,7 @@ import PageHeader from '../../components/PageHeader.jsx'
 import { useAbm } from '../../hooks/useAbm.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useProduct } from '../../hooks/useProducts.js'
-import { formatQuantity } from '../../utils/format.js'
+import { formatStock } from '../../utils/format.js'
 import ProductForm from './ProductForm.jsx'
 import ProductPrices from './ProductPrices.jsx'
 
@@ -22,12 +22,12 @@ function getDetails(product) {
       label: 'Stock actual',
       value: (
         <>
-          {formatQuantity(currentStock)} {unitOfMeasure}
+          {formatStock(currentStock, unitOfMeasure)}
           {product.hasLowStock && product.isActive && <Badge tone="warning">Stock bajo</Badge>}
         </>
       ),
     },
-    { label: 'Stock mínimo', value: `${formatQuantity(minimumStock)} ${unitOfMeasure}` },
+    { label: 'Stock mínimo', value: formatStock(minimumStock, unitOfMeasure) },
     { label: 'Estado', value: product.isActive ? 'Activo' : 'Inactivo' },
   ]
 }
@@ -49,6 +49,7 @@ export default function ProductDetailPage() {
         {product && (
           <>
             <DetailList items={getDetails(product)} />
+            <Link to={`/productos/${product.id}/stock`}>Ver stock y movimientos</Link>
             <ProductPrices productId={product.id} />
           </>
         )}

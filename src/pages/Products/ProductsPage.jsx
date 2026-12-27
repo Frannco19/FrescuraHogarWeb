@@ -14,7 +14,7 @@ import { useAuth } from '../../hooks/useAuth.js'
 import { useProductFilters } from '../../hooks/useProductFilters.js'
 import { useProducts } from '../../hooks/useProducts.js'
 import { activateProduct, deactivateProduct } from '../../services/productService.js'
-import { formatPesos, formatQuantity } from '../../utils/format.js'
+import { formatPesos, formatStock } from '../../utils/format.js'
 import ProductFilters from './ProductFilters.jsx'
 import ProductForm from './ProductForm.jsx'
 
@@ -35,7 +35,7 @@ const columns = [
     header: 'Stock',
     render: ({ currentStock, unitOfMeasure, hasLowStock, isActive }) => (
       <>
-        {formatQuantity(currentStock)} {unitOfMeasure}
+        {formatStock(currentStock, unitOfMeasure)}
         {hasLowStock && isActive && <Badge tone="warning">Stock bajo</Badge>}
       </>
     ),
@@ -61,6 +61,13 @@ export default function ProductsPage() {
     <>
       <ButtonLink variant="secondary" to={`/productos/${product.id}`} aria-label={`Precios de ${product.name}`}>
         Precios
+      </ButtonLink>
+      <ButtonLink
+        variant="secondary"
+        to={`/productos/${product.id}/stock`}
+        aria-label={`Stock de ${product.name}`}
+      >
+        Stock
       </ButtonLink>
       {isAdmin && (
         <RowActions

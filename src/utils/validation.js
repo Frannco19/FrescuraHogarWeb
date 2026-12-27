@@ -1,6 +1,7 @@
 import { STRATEGIES } from '../config/pricing.js'
 import { isValidCuit } from './cuit.js'
 import { getDecimalError } from './decimal.js'
+import { getQuantityError } from './stock.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/
 const EMAIL_ERROR = 'El email no es válido. Ejemplo: nombre@correo.com'
@@ -108,6 +109,19 @@ export function validateSalePrice({ strategy, value, reason }, { hasPreferred })
   if (valueError) errors.value = valueError
 
   if (reason.trim().length > MAX_REASON_LENGTH) errors.reason = REASON_ERROR
+
+  return errors
+}
+
+export function validateStockMovement({ quantity, reason }, { isAdjustment }) {
+  const errors = {}
+
+  const quantityError = getQuantityError(quantity, { isAdjustment })
+  if (quantityError) errors.quantity = quantityError
+
+  // Un ajuste sin explicación no se podría revisar después.
+  if (isAdjustment && !reason.trim()) errors.reason = 'Ingresá el motivo del ajuste.'
+  else if (reason.trim().length > MAX_REASON_LENGTH) errors.reason = REASON_ERROR
 
   return errors
 }
