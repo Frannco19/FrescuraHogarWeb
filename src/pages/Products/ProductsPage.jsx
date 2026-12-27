@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router'
 import Badge from '../../components/Badge.jsx'
 import Button from '../../components/Button.jsx'
+import ButtonLink from '../../components/ButtonLink.jsx'
 import ConfirmDialog from '../../components/ConfirmDialog.jsx'
 import DataTable from '../../components/DataTable.jsx'
 import FetchState from '../../components/FetchState.jsx'
@@ -57,14 +58,21 @@ export default function ProductsPage() {
   const hasFilters = Boolean(filters.search || filters.categoryId)
 
   const renderActions = (product) => (
-    <RowActions
-      name={product.name}
-      isActive={product.isActive}
-      disabled={isLoading}
-      onEdit={() => abm.openEdit(product)}
-      onDeactivate={() => abm.openDeactivate(product)}
-      onActivate={() => abm.handleActivate(product)}
-    />
+    <>
+      <ButtonLink variant="secondary" to={`/productos/${product.id}`} aria-label={`Precios de ${product.name}`}>
+        Precios
+      </ButtonLink>
+      {isAdmin && (
+        <RowActions
+          name={product.name}
+          isActive={product.isActive}
+          disabled={isLoading}
+          onEdit={() => abm.openEdit(product)}
+          onDeactivate={() => abm.openDeactivate(product)}
+          onActivate={() => abm.handleActivate(product)}
+        />
+      )}
+    </>
   )
 
   return (
@@ -85,7 +93,7 @@ export default function ProductsPage() {
               caption="Productos"
               columns={columns}
               rows={productPage.items}
-              renderActions={isAdmin ? renderActions : undefined}
+              renderActions={renderActions}
             />
             <Pagination
               page={productPage.page}

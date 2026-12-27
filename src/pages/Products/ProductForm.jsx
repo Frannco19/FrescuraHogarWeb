@@ -74,6 +74,7 @@ export default function ProductForm({ product, onSaved, onClose }) {
           inputMode="decimal"
           {...getFieldProps('minimumStock')}
         />
+        <p>El precio de venta y los proveedores se cargan aparte, con el botón «Precios» del listado.</p>
         <FormActions>
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Guardando…' : 'Guardar'}
