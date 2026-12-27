@@ -1,11 +1,13 @@
 import { useId } from 'react'
 import styles from './FormField.module.css'
 
-/** Etiqueta, campo y mensaje de error. Con multiline usa un área de texto. Las demás props van directo al campo. */
-export default function FormField({ label, error, multiline = false, ...inputProps }) {
+/**
+ * Etiqueta, campo y mensaje de error. as elige el elemento: 'input',
+ * 'textarea' o 'select'. Las demás props van directo al campo.
+ */
+export default function FormField({ label, error, as: Input = 'input', ...inputProps }) {
   const id = useId()
   const errorId = `${id}-error`
-  const Input = multiline ? 'textarea' : 'input'
 
   return (
     <div className={styles.field}>

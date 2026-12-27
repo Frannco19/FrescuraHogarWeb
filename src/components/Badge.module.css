@@ -4,8 +4,16 @@
   padding: 0 var(--space-2);
   border: 1px solid currentColor;
   border-radius: 999px;
-  color: var(--color-text-muted);
   font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.neutral {
+  color: var(--color-text-muted);
+}
+
+.warning {
+  background: var(--color-warning-background);
+  color: var(--color-warning);
 }

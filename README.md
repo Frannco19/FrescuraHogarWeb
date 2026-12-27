@@ -76,7 +76,7 @@ src/
 ├── router/       rutas de la app y control de acceso
 ├── services/     pedidos al backend y sesión guardada
 ├── styles/       colores, espacios y estilos globales
-└── utils/        validaciones
+└── utils/        validaciones, números y formatos
 ```
 
 Los archivos con JSX usan la extensión `.jsx`. El proyecto no usa TypeScript.

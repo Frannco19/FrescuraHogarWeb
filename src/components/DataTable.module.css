@@ -33,9 +33,15 @@
   margin-top: var(--space-2);
 }
 
+/* Etiqueta a la izquierda y dato a la derecha. */
+.table td[data-label] + td[data-label] {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: baseline;
+}
+
 .table td::before {
   content: attr(data-label);
-  display: block;
   color: var(--color-text-muted);
   font-size: 0.85rem;
 }
@@ -89,7 +95,8 @@
 
   .table th,
   .table td,
-  .table td:first-child {
+  .table td:first-child,
+  .table td[data-label] + td[data-label] {
     display: table-cell;
     padding: var(--space-3) var(--space-4);
     font-size: 1rem;

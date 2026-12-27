@@ -6,9 +6,10 @@ import ConfirmDialog from '../../components/ConfirmDialog.jsx'
 import DataTable from '../../components/DataTable.jsx'
 import FetchState from '../../components/FetchState.jsx'
 import PageHeader from '../../components/PageHeader.jsx'
+import RowActions from '../../components/RowActions.jsx'
+import { useAbm } from '../../hooks/useAbm.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useCategories } from '../../hooks/useCategories.js'
-import { useToast } from '../../hooks/useToast.js'
 import { activateCategory, deactivateCategory } from '../../services/categoryService.js'
 import CategoryForm from './CategoryForm.jsx'
 
@@ -27,72 +28,25 @@ const columns = [
 
 export default function CategoriesPage() {
   const { isAdmin } = useAuth()
-  const showToast = useToast()
   const [includeInactive, setIncludeInactive] = useState(false)
   const { categories, error, isLoading, reload } = useCategories({ includeInactive })
-
-  // Ventana abierta: { type: 'form' | 'deactivate', category }, o null si no hay ninguna.
-  const [dialog, setDialog] = useState(null)
-  const closeDialog = () => setDialog(null)
-
-  function handleSaved(saved) {
-    closeDialog()
-    showToast(`Se guardó la categoría «${saved.name}».`)
-    reload()
-  }
-
-  async function handleDeactivate() {
-    const { id, name } = dialog.category
-    await deactivateCategory(id)
-    closeDialog()
-    showToast(`Se desactivó la categoría «${name}».`)
-    reload()
-  }
-
-  async function handleActivate({ id, name }) {
-    try {
-      await activateCategory(id)
-      showToast(`Se reactivó la categoría «${name}».`)
-      reload()
-    } catch (failure) {
-      showToast(failure.message, 'error')
-    }
-  }
+  const abm = useAbm({ label: 'la categoría', activate: activateCategory, deactivate: deactivateCategory, reload })
 
   const renderActions = (category) => (
-    <>
-      <Button
-        variant="secondary"
-        aria-label={`Editar ${category.name}`}
-        onClick={() => setDialog({ type: 'form', category })}
-      >
-        Editar
-      </Button>
-      {category.isActive ? (
-        <Button
-          variant="secondary"
-          aria-label={`Desactivar ${category.name}`}
-          onClick={() => setDialog({ type: 'deactivate', category })}
-        >
-          Desactivar
-        </Button>
-      ) : (
-        <Button
-          variant="secondary"
-          disabled={isLoading}
-          aria-label={`Reactivar ${category.name}`}
-          onClick={() => handleActivate(category)}
-        >
-          Reactivar
-        </Button>
-      )}
-    </>
+    <RowActions
+      name={category.name}
+      isActive={category.isActive}
+      disabled={isLoading}
+      onEdit={() => abm.openEdit(category)}
+      onDeactivate={() => abm.openDeactivate(category)}
+      onActivate={() => abm.handleActivate(category)}
+    />
   )
 
   return (
     <>
       <PageHeader title="Categorías">
-        {isAdmin && <Button onClick={() => setDialog({ type: 'form' })}>Nueva categoría</Button>}
+        {isAdmin && <Button onClick={abm.openCreate}>Nueva categoría</Button>}
       </PageHeader>
 
       {isAdmin && <Checkbox label="Mostrar inactivas" checked={includeInactive} onChange={setIncludeInactive} />}
@@ -110,15 +64,15 @@ export default function CategoriesPage() {
         )}
       </FetchState>
 
-      {dialog?.type === 'form' && (
-        <CategoryForm category={dialog.category} onSaved={handleSaved} onClose={closeDialog} />
+      {abm.dialog?.type === 'form' && (
+        <CategoryForm category={abm.dialog.item} onSaved={abm.handleSaved} onClose={abm.closeDialog} />
       )}
-      {dialog?.type === 'deactivate' && (
+      {abm.dialog?.type === 'deactivate' && (
         <ConfirmDialog
-          title={`¿Desactivar «${dialog.category.name}»?`}
+          title={`¿Desactivar «${abm.dialog.item.name}»?`}
           confirmLabel="Desactivar"
-          onConfirm={handleDeactivate}
-          onClose={closeDialog}
+          onConfirm={abm.handleDeactivate}
+          onClose={abm.closeDialog}
         >
           <p>Deja de aparecer en los listados, pero no se borra. La podés reactivar cuando quieras.</p>
         </ConfirmDialog>

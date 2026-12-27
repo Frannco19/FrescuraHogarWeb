@@ -11,6 +11,8 @@
   --color-error: #b3261e;
   --color-error-dark: #8c1d18;
   --color-error-background: #fdeceb;
+  --color-warning: #7a4a00;
+  --color-warning-background: #fff3dc;
   --color-info-background: #e6f1ee;
 
   --space-1: 0.25rem;

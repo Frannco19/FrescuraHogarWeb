@@ -23,7 +23,7 @@ export default function CategoryForm({ category, onSaved, onClose }) {
     <Modal title={category ? 'Editar categoría' : 'Nueva categoría'} isBusy={isSubmitting} onClose={onClose}>
       <Form error={formError} onSubmit={handleSubmit}>
         <FormField label="Nombre" autoComplete="off" {...getFieldProps('name')} />
-        <FormField label="Descripción (opcional)" multiline {...getFieldProps('description')} />
+        <FormField label="Descripción (opcional)" as="textarea" {...getFieldProps('description')} />
         <FormActions>
           <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Guardando…' : 'Guardar'}
