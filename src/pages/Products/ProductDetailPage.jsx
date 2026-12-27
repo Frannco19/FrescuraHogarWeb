@@ -7,17 +7,17 @@ import PageHeader from '../../components/PageHeader.jsx'
 import { useAbm } from '../../hooks/useAbm.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import { useProduct } from '../../hooks/useProducts.js'
-import { formatPesos, formatQuantity } from '../../utils/format.js'
+import { formatQuantity } from '../../utils/format.js'
 import ProductForm from './ProductForm.jsx'
+import ProductPrices from './ProductPrices.jsx'
 
 function getDetails(product) {
-  const { salePrice, currentStock, minimumStock, unitOfMeasure } = product
+  const { currentStock, minimumStock, unitOfMeasure } = product
 
   return [
     { label: 'Código interno', value: product.internalCode },
     { label: 'Código de barras', value: product.barcode },
     { label: 'Categoría', value: product.categoryName },
-    { label: 'Precio de venta', value: salePrice > 0 ? formatPesos(salePrice) : 'Sin precio' },
     {
       label: 'Stock actual',
       value: (
@@ -49,7 +49,7 @@ export default function ProductDetailPage() {
         {product && (
           <>
             <DetailList items={getDetails(product)} />
-            <Link to={`/productos/${product.id}/historial`}>Ver historial de precios</Link>
+            <ProductPrices productId={product.id} />
           </>
         )}
       </FetchState>

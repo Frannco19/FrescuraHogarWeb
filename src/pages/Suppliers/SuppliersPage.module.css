@@ -2,3 +2,8 @@
 .cuit {
   white-space: nowrap;
 }
+
+/* Un email largo sí se puede cortar: no tiene espacios. */
+.email {
+  overflow-wrap: anywhere;
+}

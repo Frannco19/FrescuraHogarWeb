@@ -67,10 +67,11 @@
 }
 
 /* Pantallas amplias: tabla. */
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .table {
     display: table;
     width: 100%;
+    margin-bottom: var(--space-4);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     border-spacing: 0;
@@ -101,6 +102,8 @@
     padding: var(--space-3) var(--space-4);
     font-size: 1rem;
     text-align: left;
+    /* Las palabras y los números no se cortan para achicar la columna. */
+    overflow-wrap: break-word;
     vertical-align: middle;
   }
 

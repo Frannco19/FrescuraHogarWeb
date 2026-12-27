@@ -31,7 +31,7 @@ const columns = [
     ),
   },
   { header: 'CUIT', render: ({ cuit }) => <span className={styles.cuit}>{formatCuit(cuit)}</span> },
-  { header: 'Email', render: ({ email }) => email && <a href={`mailto:${email}`}>{email}</a> },
+  { header: 'Email', render: ({ email }) => email && <a className={styles.email} href={`mailto:${email}`}>{email}</a> },
   { header: 'Teléfono', render: ({ phone }) => phone && <a href={getPhoneLink(phone)}>{phone}</a> },
 ]
 

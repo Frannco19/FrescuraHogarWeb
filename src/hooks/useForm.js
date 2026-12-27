@@ -10,11 +10,13 @@ export function useForm({ initialValues, validate, onSubmit }) {
   const [formError, setFormError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  function handleChange({ target: { name, value } }) {
+  function changeValue(name, value) {
     setValues((current) => ({ ...current, [name]: value }))
     // El error se borra al corregir el campo.
     setErrors((current) => ({ ...current, [name]: undefined }))
   }
+
+  const handleChange = ({ target: { name, value } }) => changeValue(name, value)
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -44,5 +46,5 @@ export function useForm({ initialValues, validate, onSubmit }) {
   /** Props de un campo: <FormField label="Nombre" {...getFieldProps('name')} /> */
   const getFieldProps = (name) => ({ name, value: values[name], error: errors[name], onChange: handleChange })
 
-  return { getFieldProps, formError, isSubmitting, handleSubmit }
+  return { values, changeValue, getFieldProps, formError, isSubmitting, handleSubmit }
 }

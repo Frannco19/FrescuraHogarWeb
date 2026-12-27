@@ -5,7 +5,7 @@ import FormActions from './FormActions.jsx'
 import Modal from './Modal.jsx'
 
 /** Pide confirmación. Si onConfirm falla, muestra el motivo y queda abierto. */
-export default function ConfirmDialog({ title, confirmLabel, onConfirm, onClose, children }) {
+export default function ConfirmDialog({ title, confirmLabel, confirmVariant = 'danger', onConfirm, onClose, children }) {
   const [error, setError] = useState('')
   const [isBusy, setIsBusy] = useState(false)
 
@@ -26,7 +26,7 @@ export default function ConfirmDialog({ title, confirmLabel, onConfirm, onClose,
       {children}
       {error && <Alert type="error">{error}</Alert>}
       <FormActions>
-        <Button variant="danger" disabled={isBusy} onClick={handleConfirm}>
+        <Button variant={confirmVariant} disabled={isBusy} onClick={handleConfirm}>
           {isBusy ? 'Procesando…' : confirmLabel}
         </Button>
         <Button variant="secondary" disabled={isBusy} onClick={onClose}>

@@ -1,3 +1,4 @@
+import { STRATEGIES } from '../config/pricing.js'
 import { isValidCuit } from './cuit.js'
 import { getDecimalError } from './decimal.js'
 
@@ -6,6 +7,10 @@ const EMAIL_ERROR = 'El email no es válido. Ejemplo: nombre@correo.com'
 
 // Menos números que estos no alcanzan para un teléfono.
 const MIN_PHONE_DIGITS = 6
+
+const MAX_AMOUNT = 999_999_999
+const MAX_REASON_LENGTH = 500
+const REASON_ERROR = `El motivo admite hasta ${MAX_REASON_LENGTH} caracteres.`
 
 // Cada función devuelve un mensaje por campo con error. Un objeto vacío significa que está todo bien.
 
@@ -47,7 +52,7 @@ export function validateProduct({ name, internalCode, barcode, categoryId, unitO
   if (!unitOfMeasure.trim()) errors.unitOfMeasure = 'Ingresá la unidad de medida.'
   else if (unitOfMeasure.trim().length > 20) errors.unitOfMeasure = 'La unidad de medida admite hasta 20 caracteres.'
 
-  const minimumStockError = getDecimalError(minimumStock, { min: 0, max: 999_999_999, decimals: 3 })
+  const minimumStockError = getDecimalError(minimumStock, { min: 0, max: MAX_AMOUNT, decimals: 3 })
   if (minimumStockError) errors.minimumStock = minimumStockError
 
   return errors
@@ -70,6 +75,39 @@ export function validateSupplier({ businessName, cuit, email, phone }) {
   if (trimmedPhone && trimmedPhone.replace(/\D/g, '').length < MIN_PHONE_DIGITS) {
     errors.phone = `El teléfono debe tener al menos ${MIN_PHONE_DIGITS} números.`
   } else if (trimmedPhone.length > 50) errors.phone = 'El teléfono admite hasta 50 caracteres.'
+
+  return errors
+}
+
+export function validateSupplierCost({ supplierId, supplierCode, cost, reason }) {
+  const errors = {}
+
+  if (!supplierId) errors.supplierId = 'Elegí un proveedor.'
+
+  if (!supplierCode.trim()) errors.supplierCode = 'Ingresá el código que usa el proveedor.'
+  else if (supplierCode.trim().length > 50) errors.supplierCode = 'El código admite hasta 50 caracteres.'
+
+  const costError = getDecimalError(cost, { min: 0.01, max: MAX_AMOUNT, decimals: 2 })
+  if (costError) errors.cost = costError
+
+  if (reason.trim().length > MAX_REASON_LENGTH) errors.reason = REASON_ERROR
+
+  return errors
+}
+
+export function validateSalePrice({ strategy, value, reason }, { hasPreferred }) {
+  const errors = {}
+  const isManual = strategy === STRATEGIES.manual
+
+  if (!isManual && !hasPreferred) {
+    errors.strategy = 'Para calcular el precio, primero elegí un proveedor preferido en los costos.'
+  }
+
+  // Un precio no puede ser 0, pero sí se puede vender al costo.
+  const valueError = getDecimalError(value, { min: isManual ? 0.01 : 0, max: MAX_AMOUNT, decimals: 2 })
+  if (valueError) errors.value = valueError
+
+  if (reason.trim().length > MAX_REASON_LENGTH) errors.reason = REASON_ERROR
 
   return errors
 }
