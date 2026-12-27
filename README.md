@@ -66,7 +66,7 @@ reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la 
 src/
 ├── components/   componentes compartidos
 ├── config/       variables de entorno y roles
-├── context/      sesión del usuario (AuthContext)
+├── context/      sesión del usuario y avisos
 ├── hooks/        hooks propios
 ├── layouts/      menú y marco de las páginas
 ├── pages/        una carpeta por módulo

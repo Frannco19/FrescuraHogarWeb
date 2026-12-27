@@ -1,0 +1,12 @@
+/* En celular, apilados y a todo el ancho. En pantallas amplias, a la derecha. */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 480px) {
+  .actions {
+    flex-direction: row-reverse;
+  }
+}

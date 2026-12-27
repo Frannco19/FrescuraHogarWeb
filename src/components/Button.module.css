@@ -22,6 +22,25 @@
   background: var(--color-primary-dark);
 }
 
+.secondary {
+  border-color: var(--color-field-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--color-background);
+}
+
+.danger {
+  background: var(--color-error);
+  color: var(--color-on-primary);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--color-error-dark);
+}
+
 .light {
   border-color: currentColor;
   background: transparent;

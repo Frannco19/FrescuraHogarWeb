@@ -1,4 +1,5 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
+import { ROLES } from '../config/roles.js'
 import * as authService from '../services/authService.js'
 import { setUnauthorizedHandler } from '../services/httpClient.js'
 import { clearSession, isExpired, readSession, saveSession } from '../services/sessionStorage.js'
@@ -50,7 +51,14 @@ export function AuthProvider({ children }) {
   }, [session, endSession])
 
   const value = useMemo(
-    () => ({ user: session?.user ?? null, role: session?.user.role ?? null, endReason, login, logout }),
+    () => ({
+      user: session?.user ?? null,
+      role: session?.user.role ?? null,
+      isAdmin: session?.user.role === ROLES.admin,
+      endReason,
+      login,
+      logout,
+    }),
     [session, endReason, login, logout],
   )
 

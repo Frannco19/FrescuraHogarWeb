@@ -28,7 +28,7 @@ export function setUnauthorizedHandler(handler) {
   onUnauthorized = handler
 }
 
-export async function request(path, { method = 'GET', body } = {}) {
+export async function request(path, { method = 'GET', body, signal } = {}) {
   const token = readSession()?.token
   const headers = {}
   if (token) headers.Authorization = `Bearer ${token}`
@@ -39,6 +39,7 @@ export async function request(path, { method = 'GET', body } = {}) {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
       headers,
+      signal,
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {

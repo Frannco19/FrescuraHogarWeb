@@ -1,0 +1,38 @@
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  line-height: 1.3;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+  color: var(--color-on-primary);
+  pointer-events: auto;
+}
+
+.success {
+  background: var(--color-primary-dark);
+}
+
+.error {
+  background: var(--color-error);
+}
+
+.close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
