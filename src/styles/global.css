@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+/* Al desplazarse a una parte de la página, que el menú fijo no la tape. */
+html {
+  scroll-padding-top: 5rem;
+}
+
 body {
   margin: 0;
   background: var(--color-background);

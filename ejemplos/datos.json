@@ -1,0 +1,304 @@
+{
+  "categories": [
+    {"name": "Limpieza (ejemplo)", "description": "Lavandinas, detergentes y limpiadores"},
+    {"name": "Cuidado de la ropa (ejemplo)", "description": "Jabones, suavizantes y quitamanchas"},
+    {"name": "Papel y bolsas (ejemplo)", "description": "Papel higiénico, rollos, servilletas y bolsas"},
+    {"name": "Aromas (ejemplo)", "description": "Difusores, velas y aromatizantes"},
+    {"name": "Utensilios (ejemplo)", "description": "Escobas, esponjas, guantes y baldes"}
+  ],
+  "suppliers": [
+    {"key": "rio", "businessName": "Distribuidora Río Claro (ejemplo)", "cuit": "30000000015", "email": "ventas@rioclaro.example", "phone": "11 5555-0101"},
+    {"key": "papelera", "businessName": "Papelera del Sol (ejemplo)", "cuit": "30000000023", "email": "pedidos@papeleradelsol.example", "phone": "11 5555-0102"},
+    {"key": "horizonte", "businessName": "Importadora Horizonte (ejemplo)", "cuit": "30000000031", "email": "ventas@horizonte.example", "phone": "11 5555-0103"}
+  ],
+  "products": [
+    {
+      "internalCode": "EJ-001", "name": "Lavandina 1 L", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 12,
+      "salePrice": {"strategy": "PercentageMargin", "value": 45},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-101", "cost": 980, "currency": "ARS"}
+      ],
+      "stock": {"entry": 48, "exit": 10}
+    },
+    {
+      "internalCode": "EJ-002", "name": "Lavandina 5 L", "category": "Limpieza (ejemplo)", "unitOfMeasure": "bidón", "minimumStock": 6,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-102", "cost": 4200, "currency": "ARS"}
+      ],
+      "stock": {"entry": 15, "exit": 4}
+    },
+    {
+      "internalCode": "EJ-003", "name": "Detergente limón 750 ml", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 12,
+      "salePrice": {"strategy": "PercentageMargin", "value": 45},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-103", "cost": 1650, "currency": "ARS"},
+        {"supplier": "horizonte", "supplierCode": "HZ-903", "cost": 1.35, "currency": "USD"}
+      ],
+      "stock": {"entry": 40, "exit": 12}
+    },
+    {
+      "internalCode": "EJ-004", "name": "Limpiador de pisos lavanda 900 ml", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 12,
+      "salePrice": {"strategy": "PercentageMargin", "value": 45},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-104", "cost": 1320, "currency": "ARS"}
+      ],
+      "stock": {"entry": 36, "exit": 8}
+    },
+    {
+      "internalCode": "EJ-005", "name": "Limpiador de pisos pino 5 L", "category": "Limpieza (ejemplo)", "unitOfMeasure": "bidón", "minimumStock": 4,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-105", "cost": 5400, "currency": "ARS"}
+      ],
+      "stock": {"entry": 8, "exit": 6}
+    },
+    {
+      "internalCode": "EJ-006", "name": "Limpiavidrios gatillo 500 ml", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 8,
+      "salePrice": {"strategy": "PercentageMargin", "value": 50},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-106", "cost": 1890, "currency": "ARS"}
+      ],
+      "stock": {"entry": 20, "exit": 5}
+    },
+    {
+      "internalCode": "EJ-007", "name": "Desengrasante gatillo 500 ml", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 8,
+      "salePrice": {"strategy": "PercentageMargin", "value": 50},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-107", "cost": 2350, "currency": "ARS"}
+      ],
+      "stock": {"entry": 18, "exit": 4}
+    },
+    {
+      "internalCode": "EJ-008", "name": "Limpiador cremoso 750 g", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 8,
+      "salePrice": {"strategy": "FixedAmount", "value": 900},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-108", "cost": 1780, "currency": "ARS"}
+      ],
+      "stock": {"entry": 16, "exit": 3}
+    },
+    {
+      "internalCode": "EJ-009", "name": "Alcohol en gel 500 ml", "category": "Limpieza (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 6,
+      "salePrice": {"strategy": "PercentageMargin", "value": 50},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-109", "cost": 2600, "currency": "ARS"}
+      ],
+      "stock": {"entry": 12, "exit": 8}
+    },
+    {
+      "internalCode": "EJ-010", "name": "Desodorante de piso suelto", "category": "Limpieza (ejemplo)", "unitOfMeasure": "litro", "minimumStock": 20,
+      "salePrice": {"strategy": "FixedAmount", "value": 450},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-110", "cost": 620, "currency": "ARS"}
+      ],
+      "stock": {"entry": 100, "exit": 37.5}
+    },
+    {
+      "internalCode": "EJ-011", "name": "Jabón líquido para ropa 3 L", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 8,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-201", "cost": 6900, "currency": "ARS"}
+      ],
+      "stock": {"entry": 24, "exit": 9}
+    },
+    {
+      "internalCode": "EJ-012", "name": "Jabón en polvo 800 g", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 10,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-202", "cost": 2450, "currency": "ARS"}
+      ],
+      "stock": {"entry": 30, "exit": 11}
+    },
+    {
+      "internalCode": "EJ-013", "name": "Suavizante 900 ml", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 10,
+      "salePrice": {"strategy": "PercentageMargin", "value": 45},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-203", "cost": 1580, "currency": "ARS"}
+      ],
+      "stock": {"entry": 30, "exit": 6}
+    },
+    {
+      "internalCode": "EJ-014", "name": "Suavizante 5 L", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "bidón", "minimumStock": 4,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-204", "cost": 5900, "currency": "ARS"}
+      ],
+      "stock": {"entry": 10, "exit": 3}
+    },
+    {
+      "internalCode": "EJ-015", "name": "Quitamanchas en polvo 450 g", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 6,
+      "salePrice": {"strategy": "PercentageMargin", "value": 50},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-205", "cost": 3900, "currency": "ARS"}
+      ],
+      "stock": {"entry": 10, "exit": 5}
+    },
+    {
+      "internalCode": "EJ-016", "name": "Jabón blanco en pan 200 g", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 20,
+      "salePrice": {"strategy": "Manual", "value": 1100},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-206", "cost": 690, "currency": "ARS"}
+      ],
+      "stock": {"entry": 60, "exit": 22}
+    },
+    {
+      "internalCode": "EJ-017", "name": "Perfumina para ropa 500 ml", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 6,
+      "salePrice": {"strategy": "Manual", "value": 4900},
+      "costs": [],
+      "stock": {"entry": 8, "exit": 1}
+    },
+    {
+      "internalCode": "EJ-018", "name": "Apresto en aerosol 400 ml", "category": "Cuidado de la ropa (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 4,
+      "salePrice": {"strategy": "Manual", "value": 5200},
+      "costs": [],
+      "stock": {"entry": 6, "exit": 0}
+    },
+    {
+      "internalCode": "EJ-019", "name": "Papel higiénico 4 rollos de 30 m", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 20,
+      "salePrice": {"strategy": "PercentageMargin", "value": 35},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1001", "cost": 1850, "currency": "ARS"},
+        {"supplier": "rio", "supplierCode": "RC-301", "cost": 1990, "currency": "ARS"}
+      ],
+      "stock": {"entry": 80, "exit": 31}
+    },
+    {
+      "internalCode": "EJ-020", "name": "Papel higiénico 12 rollos de 80 m", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 8,
+      "salePrice": {"strategy": "PercentageMargin", "value": 30},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1002", "cost": 9800, "currency": "ARS"}
+      ],
+      "stock": {"entry": 20, "exit": 7}
+    },
+    {
+      "internalCode": "EJ-021", "name": "Rollo de cocina 3 unidades", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 15,
+      "salePrice": {"strategy": "PercentageMargin", "value": 35},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1003", "cost": 1720, "currency": "ARS"},
+        {"supplier": "rio", "supplierCode": "RC-302", "cost": 1810, "currency": "ARS"}
+      ],
+      "stock": {"entry": 45, "exit": 18}
+    },
+    {
+      "internalCode": "EJ-022", "name": "Servilletas 100 unidades", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 15,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1004", "cost": 780, "currency": "ARS"}
+      ],
+      "stock": {"entry": 40, "exit": 12}
+    },
+    {
+      "internalCode": "EJ-023", "name": "Pañuelos descartables 10 paquetes", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 10,
+      "salePrice": {"strategy": "PercentageMargin", "value": 40},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1005", "cost": 1450, "currency": "ARS"}
+      ],
+      "stock": {"entry": 15, "exit": 9}
+    },
+    {
+      "internalCode": "EJ-024", "name": "Bolsas de residuos 45 x 60, 30 unidades", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "rollo", "minimumStock": 15,
+      "salePrice": {"strategy": "PercentageMargin", "value": 45},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1006", "cost": 1120, "currency": "ARS"}
+      ],
+      "stock": {"entry": 50, "exit": 16}
+    },
+    {
+      "internalCode": "EJ-025", "name": "Bolsas de consorcio 80 x 110, 10 unidades", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "rollo", "minimumStock": 12,
+      "salePrice": {"strategy": "PercentageMargin", "value": 45},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1007", "cost": 1680, "currency": "ARS"}
+      ],
+      "stock": {"entry": 30, "exit": 20}
+    },
+    {
+      "internalCode": "EJ-026", "name": "Film para cocina 30 m", "category": "Papel y bolsas (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 8,
+      "salePrice": {"strategy": "FixedAmount", "value": 800},
+      "costs": [
+        {"supplier": "papelera", "supplierCode": "1008", "cost": 1390, "currency": "ARS"}
+      ],
+      "stock": {"entry": 16, "exit": 4}
+    },
+    {
+      "internalCode": "EJ-027", "name": "Difusor de varillas 125 ml", "category": "Aromas (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 6,
+      "salePrice": {"strategy": "PercentageMargin", "value": 80},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-101", "cost": 3.2, "currency": "USD"}
+      ],
+      "stock": {"entry": 18, "exit": 5}
+    },
+    {
+      "internalCode": "EJ-028", "name": "Repuesto de difusor 250 ml", "category": "Aromas (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 6,
+      "salePrice": {"strategy": "PercentageMargin", "value": 70},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-102", "cost": 3.9, "currency": "USD"}
+      ],
+      "stock": {"entry": 12, "exit": 4}
+    },
+    {
+      "internalCode": "EJ-029", "name": "Vela aromática de soja 160 g", "category": "Aromas (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 6,
+      "salePrice": {"strategy": "PercentageMargin", "value": 80},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-103", "cost": 2.75, "currency": "USD"}
+      ],
+      "stock": {"entry": 14, "exit": 9}
+    },
+    {
+      "internalCode": "EJ-030", "name": "Aromatizante en aerosol 360 ml", "category": "Aromas (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 10,
+      "salePrice": {"strategy": "PercentageMargin", "value": 50},
+      "costs": [
+        {"supplier": "rio", "supplierCode": "RC-401", "cost": 1950, "currency": "ARS"}
+      ],
+      "stock": {"entry": 30, "exit": 8}
+    },
+    {
+      "internalCode": "EJ-031", "name": "Sahumerios 10 varillas", "category": "Aromas (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 20,
+      "salePrice": {"strategy": "Manual", "value": 1500},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-104", "cost": 0.45, "currency": "USD"}
+      ],
+      "stock": {"entry": 60, "exit": 25}
+    },
+    {
+      "internalCode": "EJ-032", "name": "Escoba con cabo", "category": "Utensilios (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 5,
+      "salePrice": {"strategy": "PercentageMargin", "value": 60},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-201", "cost": 2.6, "currency": "USD"}
+      ],
+      "stock": {"entry": 12, "exit": 3}
+    },
+    {
+      "internalCode": "EJ-033", "name": "Mopa giratoria con balde", "category": "Utensilios (ejemplo)", "unitOfMeasure": "unidad", "minimumStock": 2,
+      "salePrice": {"strategy": "PercentageMargin", "value": 55},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-202", "cost": 14.5, "currency": "USD"}
+      ],
+      "stock": {"entry": 4, "exit": 2}
+    },
+    {
+      "internalCode": "EJ-034", "name": "Paños de microfibra 3 unidades", "category": "Utensilios (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 10,
+      "salePrice": {"strategy": "PercentageMargin", "value": 70},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-203", "cost": 1.6, "currency": "USD"}
+      ],
+      "stock": {"entry": 30, "exit": 7}
+    },
+    {
+      "internalCode": "EJ-035", "name": "Esponja de cocina 3 unidades", "category": "Utensilios (ejemplo)", "unitOfMeasure": "paquete", "minimumStock": 15,
+      "salePrice": {"strategy": "PercentageMargin", "value": 60},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-204", "cost": 0.7, "currency": "USD"},
+        {"supplier": "rio", "supplierCode": "RC-501", "cost": 1080, "currency": "ARS"}
+      ],
+      "stock": {"entry": 40, "exit": 14}
+    },
+    {
+      "internalCode": "EJ-036", "name": "Guantes de látex talle M", "category": "Utensilios (ejemplo)", "unitOfMeasure": "par", "minimumStock": 10,
+      "salePrice": {"strategy": "FixedAmount", "value": 700},
+      "costs": [
+        {"supplier": "horizonte", "supplierCode": "HZ-205", "cost": 0.95, "currency": "USD"}
+      ],
+      "stock": {"entry": 24, "exit": 15}
+    }
+  ]
+}

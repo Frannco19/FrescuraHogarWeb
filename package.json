@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "ejemplos": "node ejemplos/cargar-datos.js"
   },
   "dependencies": {
     "react": "^19.3.1",

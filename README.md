@@ -54,6 +54,26 @@ reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la 
 - La sesión dura 1 hora, igual que el token. Se conserva al recargar la página y se pierde al
   cerrar la pestaña.
 
+## Datos de ejemplo
+
+La carpeta `ejemplos` trae datos inventados para recorrer la app sin cargar todo a mano: 5
+categorías, 3 proveedores y 36 productos con costos, precios y stock.
+
+1. Con el backend encendido, ejecutá `npm run ejemplos`.
+2. Ingresá el email y la contraseña de un administrador. No se guardan.
+
+Solo se conecta con `http://localhost:5261` y no modifica lo que ya cargaste. Los datos se
+reconocen por el código `EJ-` de los productos y el texto «(ejemplo)» en categorías y
+proveedores. Se pueden desactivar desde la app; el backend no borra registros.
+
+Para probar la importación:
+
+| Archivo | Proveedor | Qué muestra |
+| --- | --- | --- |
+| `lista-rio-claro.xlsx` | Distribuidora Río Claro | Aumentos, dos productos por vincular, códigos desconocidos y un costo sospechoso |
+| `lista-horizonte-dolares.csv` | Importadora Horizonte | Costos en dólares |
+| `lista-con-errores.xlsx` | Distribuidora Río Claro | Cinco errores, que impiden aplicar la lista |
+
 ## Comandos
 
 | Comando | Qué hace |
@@ -62,6 +82,7 @@ reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la 
 | `npm run lint` | Busca errores comunes en el código |
 | `npm run build` | Genera la versión de producción en `dist` |
 | `npm run preview` | Muestra la versión generada |
+| `npm run ejemplos` | Carga datos inventados en el backend local |
 
 ## Estructura
 
