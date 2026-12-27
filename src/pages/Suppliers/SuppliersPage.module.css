@@ -1,0 +1,4 @@
+/* Que el CUIT no se corte en los guiones. */
+.cuit {
+  white-space: nowrap;
+}

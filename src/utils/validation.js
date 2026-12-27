@@ -1,6 +1,11 @@
+import { isValidCuit } from './cuit.js'
 import { getDecimalError } from './decimal.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+$/
+const EMAIL_ERROR = 'El email no es válido. Ejemplo: nombre@correo.com'
+
+// Menos números que estos no alcanzan para un teléfono.
+const MIN_PHONE_DIGITS = 6
 
 // Cada función devuelve un mensaje por campo con error. Un objeto vacío significa que está todo bien.
 
@@ -8,7 +13,7 @@ export function validateLogin({ email, password }) {
   const errors = {}
 
   if (!email.trim()) errors.email = 'Ingresá tu email.'
-  else if (!EMAIL_PATTERN.test(email.trim())) errors.email = 'El email no es válido. Ejemplo: nombre@correo.com'
+  else if (!EMAIL_PATTERN.test(email.trim())) errors.email = EMAIL_ERROR
 
   if (!password) errors.password = 'Ingresá tu contraseña.'
 
@@ -44,6 +49,27 @@ export function validateProduct({ name, internalCode, barcode, categoryId, unitO
 
   const minimumStockError = getDecimalError(minimumStock, { min: 0, max: 999_999_999, decimals: 3 })
   if (minimumStockError) errors.minimumStock = minimumStockError
+
+  return errors
+}
+
+export function validateSupplier({ businessName, cuit, email, phone }) {
+  const errors = {}
+
+  if (!businessName.trim()) errors.businessName = 'Ingresá la razón social.'
+  else if (businessName.trim().length > 200) errors.businessName = 'La razón social admite hasta 200 caracteres.'
+
+  if (!cuit.trim()) errors.cuit = 'Ingresá el CUIT.'
+  else if (!isValidCuit(cuit)) errors.cuit = 'El CUIT debe tener 11 números. Ejemplo: 30-12345678-9'
+
+  const trimmedEmail = email.trim()
+  if (trimmedEmail && !EMAIL_PATTERN.test(trimmedEmail)) errors.email = EMAIL_ERROR
+  else if (trimmedEmail.length > 200) errors.email = 'El email admite hasta 200 caracteres.'
+
+  const trimmedPhone = phone.trim()
+  if (trimmedPhone && trimmedPhone.replace(/\D/g, '').length < MIN_PHONE_DIGITS) {
+    errors.phone = `El teléfono debe tener al menos ${MIN_PHONE_DIGITS} números.`
+  } else if (trimmedPhone.length > 50) errors.phone = 'El teléfono admite hasta 50 caracteres.'
 
   return errors
 }
