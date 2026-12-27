@@ -19,7 +19,8 @@ function getInitialState() {
 }
 
 export function AuthProvider({ children }) {
-  // endReason explica por qué no hay sesión: 'logout', 'expired' o null si nunca hubo.
+  // endReason explica por qué no hay sesión: 'logout', 'expired' (pasó la hora),
+  // 'rejected' (el backend no aceptó el token) o null si nunca hubo.
   const [{ session, endReason }, setState] = useState(getInitialState)
 
   const login = useCallback(async (email, password) => {
@@ -37,7 +38,7 @@ export function AuthProvider({ children }) {
 
   // El backend rechazó el token.
   useEffect(() => {
-    setUnauthorizedHandler(() => endSession('expired'))
+    setUnauthorizedHandler(() => endSession('rejected'))
     return () => setUnauthorizedHandler(() => {})
   }, [endSession])
 

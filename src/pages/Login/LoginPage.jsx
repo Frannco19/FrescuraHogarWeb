@@ -7,6 +7,11 @@ import { useForm } from '../../hooks/useForm.js'
 import { validateLogin } from '../../utils/validation.js'
 import styles from './LoginPage.module.css'
 
+const END_MESSAGES = {
+  expired: 'Tu sesión venció. Ingresá de nuevo para continuar.',
+  rejected: 'El servidor no aceptó tu sesión. Ingresá de nuevo.',
+}
+
 export default function LoginPage() {
   const { login, endReason } = useAuth()
   const { getFieldProps, formError, isSubmitting, handleSubmit } = useForm({
@@ -22,9 +27,7 @@ export default function LoginPage() {
       <div className={styles.card}>
         <h1 className={styles.title}>Frescura Hogar</h1>
         <Form error={formError} onSubmit={handleSubmit}>
-          {endReason === 'expired' && !formError && (
-            <Alert>Tu sesión venció. Ingresá de nuevo para continuar.</Alert>
-          )}
+          {END_MESSAGES[endReason] && !formError && <Alert>{END_MESSAGES[endReason]}</Alert>}
           <FormField label="Email" type="email" autoComplete="username" {...getFieldProps('email')} />
           <FormField
             label="Contraseña"

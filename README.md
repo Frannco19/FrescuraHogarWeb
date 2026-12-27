@@ -13,6 +13,9 @@ Frontend de Frescura Hogar, hecho con React, Vite y React Router. Usa la API de
   dotnet run --project Web --launch-profile http
   ```
 
+  En Visual Studio, elegí `http` en la lista que está al lado del botón de ejecutar. Con el
+  perfil `https`, el backend redirige los pedidos a otro puerto y la app no puede usarlo.
+
 ## Probar en la PC
 
 1. Copiá `.env.example` con el nombre `.env.local`.

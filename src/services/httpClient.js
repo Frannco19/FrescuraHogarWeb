@@ -4,6 +4,9 @@ import { readSession } from './sessionStorage.js'
 const CONNECTION_ERROR =
   'No se pudo conectar con el servidor. Revisá la conexión y que el backend esté encendido.'
 
+const REDIRECT_ERROR =
+  'El backend está redirigiendo los pedidos a HTTPS. Levantalo con el perfil http y volvé a intentar.'
+
 const MESSAGES_BY_STATUS = {
   400: 'Revisá los datos ingresados.',
   401: 'Tu sesión no es válida. Ingresá de nuevo.',
@@ -40,11 +43,16 @@ export async function request(path, { method = 'GET', body, signal } = {}) {
       method,
       headers,
       signal,
+      // Al seguir una redirección a otro puerto, el navegador quita el token y el backend
+      // responde 401, como si la sesión no sirviera. Es mejor avisar la causa.
+      redirect: 'manual',
       body: body === undefined ? undefined : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(CONNECTION_ERROR)
   }
+
+  if (response.type === 'opaqueredirect') throw new ApiError(REDIRECT_ERROR)
 
   const data = await readJson(response)
   if (response.ok) return data
