@@ -44,6 +44,13 @@ Si no abre, permití Node.js en el firewall de Windows para redes privadas.
 El modo `celular` deja `VITE_API_BASE_URL` vacía: el celular le pide todo a Vite, y Vite lo
 reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la IP de la PC.
 
+## Sesión
+
+- Se ingresa con un usuario del backend. El primer administrador sale de la configuración
+  `InitialAdmin` del backend.
+- La sesión dura 1 hora, igual que el token. Se conserva al recargar la página y se pierde al
+  cerrar la pestaña.
+
 ## Comandos
 
 | Comando | Qué hace |
@@ -58,11 +65,15 @@ reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la 
 ```
 src/
 ├── components/   componentes compartidos
-├── config/       variables de entorno
+├── config/       variables de entorno y roles
+├── context/      sesión del usuario (AuthContext)
+├── hooks/        hooks propios
 ├── layouts/      menú y marco de las páginas
 ├── pages/        una carpeta por módulo
-├── router/       rutas de la app
-└── styles/       colores, espacios y estilos globales
+├── router/       rutas de la app y control de acceso
+├── services/     pedidos al backend y sesión guardada
+├── styles/       colores, espacios y estilos globales
+└── utils/        validaciones
 ```
 
 Los archivos con JSX usan la extensión `.jsx`. El proyecto no usa TypeScript.

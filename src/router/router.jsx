@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router'
+import { ROLES } from '../config/roles.js'
 import MainLayout from '../layouts/MainLayout.jsx'
 import CategoriesPage from '../pages/Categories/CategoriesPage.jsx'
 import ErrorPage from '../pages/Error/ErrorPage.jsx'
@@ -10,23 +11,36 @@ import PriceHistoryPage from '../pages/Products/PriceHistoryPage.jsx'
 import ProductDetailPage from '../pages/Products/ProductDetailPage.jsx'
 import ProductsPage from '../pages/Products/ProductsPage.jsx'
 import SuppliersPage from '../pages/Suppliers/SuppliersPage.jsx'
+import GuestRoute from './GuestRoute.jsx'
+import ProtectedRoute from './ProtectedRoute.jsx'
 
 export const router = createBrowserRouter([
   {
     // Si una página falla, se muestra ErrorPage en lugar de una pantalla en blanco.
     errorElement: <ErrorPage />,
     children: [
-      { path: '/login', element: <LoginPage /> },
       {
-        element: <MainLayout />,
+        element: <GuestRoute />,
+        children: [{ path: '/login', element: <LoginPage /> }],
+      },
+      {
+        element: <ProtectedRoute />,
         children: [
-          { path: '/', element: <HomePage /> },
-          { path: '/productos', element: <ProductsPage /> },
-          { path: '/productos/:id', element: <ProductDetailPage /> },
-          { path: '/productos/:id/historial', element: <PriceHistoryPage /> },
-          { path: '/categorias', element: <CategoriesPage /> },
-          { path: '/proveedores', element: <SuppliersPage /> },
-          { path: '/importar', element: <ImportPage /> },
+          {
+            element: <MainLayout />,
+            children: [
+              { path: '/', element: <HomePage /> },
+              { path: '/productos', element: <ProductsPage /> },
+              { path: '/productos/:id', element: <ProductDetailPage /> },
+              { path: '/productos/:id/historial', element: <PriceHistoryPage /> },
+              { path: '/categorias', element: <CategoriesPage /> },
+              { path: '/proveedores', element: <SuppliersPage /> },
+              {
+                element: <ProtectedRoute role={ROLES.admin} />,
+                children: [{ path: '/importar', element: <ImportPage /> }],
+              },
+            ],
+          },
         ],
       },
       { path: '*', element: <NotFoundPage /> },

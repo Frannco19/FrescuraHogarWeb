@@ -8,8 +8,37 @@
   padding: var(--space-2) var(--space-4);
 }
 
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--color-on-primary);
+}
+
+/* Un nombre largo se corta con puntos suspensivos y no empuja el botón. */
+.userName {
+  overflow: hidden;
+  max-width: 10rem;
+  line-height: 1.2;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role {
+  display: block;
+}
+
 .brand {
-  display: inline-block;
+  flex-shrink: 0;
   padding: var(--space-2) 0;
   color: var(--color-on-primary);
   font-size: 1.25rem;
@@ -53,13 +82,4 @@
   max-width: var(--page-width);
   margin: 0 auto;
   padding: var(--space-5) var(--space-4);
-}
-
-@media (min-width: 768px) {
-  .bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-5);
-  }
 }

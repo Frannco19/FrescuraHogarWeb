@@ -1,14 +1,13 @@
-import { API_BASE_URL } from '../../config/env.js'
+import { useAuth } from '../../hooks/useAuth.js'
 
 export default function HomePage() {
+  const { user } = useAuth()
+
   return (
     <>
       <title>Inicio | Frescura Hogar</title>
-      <h1>Inicio</h1>
-      <p>La base del proyecto está lista. Usá el menú para recorrer las secciones.</p>
-      <p>
-        Conexión con el backend: <strong>{API_BASE_URL || 'a través de Vite'}</strong>
-      </p>
+      <h1>Hola, {user.username}</h1>
+      <p>Usá el menú para recorrer las secciones.</p>
     </>
   )
 }
