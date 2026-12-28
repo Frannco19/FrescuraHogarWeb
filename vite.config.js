@@ -13,4 +13,6 @@ export default defineConfig({
       '/api': 'http://localhost:5261',
     },
   },
+  // El CORS del backend también vale para npm run preview. Usa el mismo proxy.
+  preview: { port: 5173, strictPort: true },
 })

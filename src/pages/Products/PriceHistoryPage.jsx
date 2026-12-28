@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import BackLink from '../../components/BackLink.jsx'
 import Button from '../../components/Button.jsx'
 import DataTable from '../../components/DataTable.jsx'
 import FetchState from '../../components/FetchState.jsx'
@@ -79,7 +80,7 @@ export default function PriceHistoryPage() {
 
   return (
     <>
-      <Link to={`/productos/${id}`}>Volver al producto</Link>
+      <BackLink to={`/productos/${id}`}>Volver al producto</BackLink>
       <PageHeader title={product ? `Historial de precios de ${product.name}` : 'Historial de precios'} />
 
       <FetchState data={history} error={error} onRetry={reload}>

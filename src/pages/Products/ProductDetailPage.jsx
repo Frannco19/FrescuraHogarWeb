@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import BackLink from '../../components/BackLink.jsx'
 import Badge from '../../components/Badge.jsx'
 import Button from '../../components/Button.jsx'
 import DetailList from '../../components/DetailList.jsx'
@@ -40,7 +41,7 @@ export default function ProductDetailPage() {
 
   return (
     <>
-      <Link to="/productos">Volver a productos</Link>
+      <BackLink to="/productos">Volver a productos</BackLink>
       <PageHeader title={product?.name ?? 'Producto'}>
         {isAdmin && product && <Button onClick={() => abm.openEdit(product)}>Editar</Button>}
       </PageHeader>

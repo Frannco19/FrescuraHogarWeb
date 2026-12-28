@@ -3,6 +3,16 @@
 Frontend de Frescura Hogar, hecho con React, Vite y React Router. Usa la API de
 [FrescuraHogarApp](https://github.com/Frannco19/FrescuraHogarApp).
 
+## Qué se puede hacer
+
+| | Administrador | Empleado |
+| --- | --- | --- |
+| Consultar productos, precios, historial, categorías y proveedores | Sí | Sí |
+| Registrar entradas, salidas y ajustes de stock | Sí | Sí |
+| Crear, editar y desactivar productos, categorías y proveedores | Sí | No |
+| Cambiar costos y precios, y recalcular con el dólar del día | Sí | No |
+| Importar listas de precios | Sí | No |
+
 ## Requisitos
 
 - Node 22.22 o superior (`node -v`).
@@ -58,6 +68,8 @@ reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la 
 
 - Se ingresa con un usuario del backend. El primer administrador sale de la configuración
   `InitialAdmin` del backend.
+- La app no tiene una pantalla de usuarios. Un administrador puede crear empleados desde
+  Swagger (`http://localhost:5261/swagger`), con `POST /api/user` y el rol `Employee`.
 - La sesión dura 1 hora, igual que el token. Se conserva al recargar la página y se pierde al
   cerrar la pestaña.
 
@@ -90,6 +102,19 @@ Para probar la importación:
 | `npm run build` | Genera la versión de producción en `dist` |
 | `npm run preview` | Muestra la versión generada |
 | `npm run ejemplos` | Carga datos inventados en el backend local |
+
+Para usar la versión de producción en la PC, con el paso 1 de «Probar en la PC» ya hecho,
+detené `npm run dev`, ejecutá `npm run build` y `npm run preview`, y abrí `http://localhost:5173`.
+
+## Si algo no funciona
+
+| Qué pasa | Qué revisar |
+| --- | --- |
+| «No se pudo conectar con el servidor» | Que el backend esté encendido y que exista `.env.local`. Si lo acabás de crear, reiniciá `npm run dev` |
+| «El backend está redirigiendo los pedidos a HTTPS» | Levantá el backend con el perfil `http` |
+| `Port 5173 is already in use` | Cerrá la otra terminal que está ejecutando la app |
+| El celular no abre la dirección `Network` | Que usen la misma Wi-Fi, y el firewall de Windows |
+| La lista de ejemplo dice que no existe `EJ-017` | Ejecutá `npm run ejemplos` |
 
 ## Estructura
 

@@ -4,3 +4,24 @@
   /* El espacio al pie permite correr la página si un aviso tapa el final. */
   padding: var(--space-5) var(--space-4) 6rem;
 }
+
+/* Recibe el foco al cambiar de pantalla, pero no es un control: no necesita borde. */
+.main:focus {
+  outline: none;
+}
+
+/* Solo aparece al llegar con la tecla Tab. */
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}

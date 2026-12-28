@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import Alert from '../../components/Alert.jsx'
+import BackLink from '../../components/BackLink.jsx'
 import Badge from '../../components/Badge.jsx'
 import Button from '../../components/Button.jsx'
 import DetailList from '../../components/DetailList.jsx'
@@ -32,7 +33,7 @@ export default function ProductStockPage() {
 
   return (
     <>
-      <Link to={`/productos/${id}`}>Volver al producto</Link>
+      <BackLink to={`/productos/${id}`}>Volver al producto</BackLink>
       <PageHeader title={product ? `Stock de ${product.name}` : 'Stock del producto'} />
 
       <FetchState data={product} error={error} onRetry={reloadProduct}>
