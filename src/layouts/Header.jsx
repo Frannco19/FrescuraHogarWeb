@@ -12,6 +12,7 @@ const links = [
   { to: '/categorias', label: 'Categorías' },
   { to: '/proveedores', label: 'Proveedores' },
   { to: '/importar', label: 'Importar', role: ROLES.admin },
+  { to: '/usuarios', label: 'Usuarios', role: ROLES.admin },
 ]
 
 /** En celular el menú se abre con un botón. En pantallas amplias está siempre a la vista. */

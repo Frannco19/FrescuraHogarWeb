@@ -13,6 +13,7 @@ import ProductsPage from '../pages/Products/ProductsPage.jsx'
 import LowStockPage from '../pages/Stock/LowStockPage.jsx'
 import ProductStockPage from '../pages/Stock/ProductStockPage.jsx'
 import SuppliersPage from '../pages/Suppliers/SuppliersPage.jsx'
+import UsersPage from '../pages/Users/UsersPage.jsx'
 import GuestRoute from './GuestRoute.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 
@@ -41,7 +42,10 @@ export const router = createBrowserRouter([
               { path: '/proveedores', element: <SuppliersPage /> },
               {
                 element: <ProtectedRoute role={ROLES.admin} />,
-                children: [{ path: '/importar', element: <ImportPage /> }],
+                children: [
+                  { path: '/importar', element: <ImportPage /> },
+                  { path: '/usuarios', element: <UsersPage /> },
+                ],
               },
             ],
           },

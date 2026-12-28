@@ -12,6 +12,7 @@ Frontend de Frescura Hogar, hecho con React, Vite y React Router. Usa la API de
 | Crear, editar y desactivar productos, categorías y proveedores | Sí | No |
 | Cambiar costos y precios, y recalcular con el dólar del día | Sí | No |
 | Importar listas de precios | Sí | No |
+| Crear, desactivar y reactivar usuarios | Sí | No |
 
 ## Requisitos
 
@@ -68,8 +69,8 @@ reenvía al backend. Así no hay que cambiar el CORS del backend ni escribir la 
 
 - Se ingresa con un usuario del backend. El primer administrador sale de la configuración
   `InitialAdmin` del backend.
-- La app no tiene una pantalla de usuarios. Un administrador puede crear empleados desde
-  Swagger (`http://localhost:5261/swagger`), con `POST /api/user` y el rol `Employee`.
+- Los demás usuarios se crean en **Usuarios**. El backend no permite editarlos ni cambiar su
+  contraseña: si alguien la olvida, hay que desactivar ese usuario y crear otro con otro email.
 - La sesión dura 1 hora, igual que el token. Se conserva al recargar la página y se pierde al
   cerrar la pestaña.
 

@@ -9,6 +9,9 @@ const EMAIL_ERROR = 'El email no es válido. Ejemplo: nombre@correo.com'
 // Menos números que estos no alcanzan para un teléfono.
 const MIN_PHONE_DIGITS = 6
 
+const MIN_PASSWORD_LENGTH = 8
+const MAX_PASSWORD_LENGTH = 72
+
 const MAX_AMOUNT = 999_999_999
 const MAX_REASON_LENGTH = 500
 const REASON_ERROR = `El motivo admite hasta ${MAX_REASON_LENGTH} caracteres.`
@@ -22,6 +25,24 @@ export function validateLogin({ email, password }) {
   else if (!EMAIL_PATTERN.test(email.trim())) errors.email = EMAIL_ERROR
 
   if (!password) errors.password = 'Ingresá tu contraseña.'
+
+  return errors
+}
+
+export function validateUser({ username, email, password }) {
+  const errors = {}
+
+  if (!username.trim()) errors.username = 'Ingresá el nombre.'
+  else if (username.trim().length > 100) errors.username = 'El nombre admite hasta 100 caracteres.'
+
+  if (!email.trim()) errors.email = 'Ingresá el email.'
+  else if (!EMAIL_PATTERN.test(email.trim())) errors.email = EMAIL_ERROR
+  else if (email.trim().length > 200) errors.email = 'El email admite hasta 200 caracteres.'
+
+  if (!password.trim()) errors.password = 'Ingresá una contraseña.'
+  else if (password.length < MIN_PASSWORD_LENGTH || password.length > MAX_PASSWORD_LENGTH) {
+    errors.password = `La contraseña debe tener entre ${MIN_PASSWORD_LENGTH} y ${MAX_PASSWORD_LENGTH} caracteres.`
+  }
 
   return errors
 }
